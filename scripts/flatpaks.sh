@@ -2,14 +2,13 @@
 #SYSTEMFLATPAKS=(
 #com.dec05eba.gpu_screen_recorder
 #)
+#flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+#flatpak remote-add --if-not-exists --user cosmic https://apt.pop-os.org/cosmic/cosmic.flatpakrepo
 
 COSMICFLATPAKS=(
 io.github.hepp3n.kdeconnect
 io.github.k33wee.clippy-land
 )
-
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --if-not-exists --user cosmic https://apt.pop-os.org/cosmic/cosmic.flatpakrepo
 
 FLATPAKS=(
 #com.dec05eba.gpu_screen_recorder
@@ -32,6 +31,7 @@ com.github.neithern.g4music
 com.github.PintaProject.Pinta
 com.github.rafostar.Clapper
 com.github.rafostar.Clapper.Enhancers
+it.mijorus.gearlever
 )
 
 flatpak install --user flathub "${FLATPAKS[@]}"

@@ -1,0 +1,8 @@
+# Lemokey P1 Pro
+# Based on this reddit comment 
+# https://www.reddit.com/r/Keychron/comments/1ojyhgy/comment/o6om680/
+SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", ACTION=="add|change", \
+    ATTRS{idVendor}=="362d", ATTRS{idProduct}=="0303", \
+    TAG+="uaccess", TAG+="udev-acl"
+
+SUBSYSTEM=="input", ATTRS{idVendor}=="362d", ATTRS{idProduct}=="0303", ENV{ID_INPUT_JOYSTICK}=""

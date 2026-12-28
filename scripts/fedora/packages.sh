@@ -101,6 +101,7 @@ RPMPKGS+=(
 mangohud
 steam
 hidapi
+extest
 )
 
 # Install Nvidia Driver if nvidia is detected

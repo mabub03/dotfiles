@@ -24,6 +24,12 @@ rustup toolchain install stable && source $HOME/.bashrc
   #sudo sysctl --system
 #fi
 
+# set up DeepFilterNet
+sudo mkdir /usr/lib64/ladspa
+wget https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/libdeep_filter_ladspa-0.5.6-x86_64-unknown-linux-gnu.so
+sudo cp libdeep_filter_ladspa-0.5.6-x86_64-unknown-linux-gnu.so /usr/lib64/ladspa/libdeep_filter_ladspa.so
+rm libdeep_filter_ladspa-0.5.6-x86_64-unknown-linux-gnu.so
+
 # setup firefox and brave
 sudo cp -r $HOME/dotfiles/etc/brave /etc/
 #cp -r $HOME/dotfiles/files/home/.config/BraveSoftware /$HOME/.config/
@@ -42,16 +48,19 @@ source $HOME/dotfiles/scripts/setup_ibm_plex_fonts.sh
 
 # move services
 cp -r $HOME/dotfiles/home/.config/systemd $HOME/.config/systemd
-cp -r $HOME/dotfiles/home/.local/bin $HOME/.local/bin
+cp -r $HOME/dotfiles/home/.local/bin $HOME/.local/
 systemctl --user daemon-reload
 
-cp -r $HOME/dotfiles/home/.config/environment.d/ $HOME/.config
+# Move configs
+cp -r $HOME/dotfiles/home/.config/environment.d/ $HOME/.config/
 cp -r $HOME/dotfiles/home/.config/fontconfig $HOME/.config/
 cp -r $HOME/dotfiles/home/.config/fish $HOME/.config/
 cp -r $HOME/dotfiles/home/.config/cosmic $HOME/.config/
-cp -r $HOME/dotfiles/files/home/.config/MangoHud $HOME/.config/
+cp -r $HOME/dotfiles/home/.config/MangoHud $HOME/.config/
+cp -r $HOME/dotfiles/home/.config/pipewire $HOME/.config/
+cp -r $HOME/dotfiles/home/.local/share/easyeffects $HOME/.local/share/
 mkdir -p $HOME/.var/app/dev.edfloreshz.CosmicTweaks/data/dev.edfloreshz.CosmicTweaks/layouts/
-cp -r $HOME/dotfiles/home/.var/app/dev.edfloreshz.CosmicTweaks/data/dev.edfloreshz.CosmicTweaks/layouts/ 
+cp -r $HOME/dotfiles/home/.var/app/dev.edfloreshz.CosmicTweaks/data/dev.edfloreshz.CosmicTweaks/layouts/ $HOME/.var/app/dev.edfloreshz.CosmicTweaks/data/dev.edfloreshz.CosmicTweaks/
 
 #echo 'export COSMIC_DATA_CONTROL_ENABLED=1' | sudo tee /etc/profile.d/data_control_cosmic.sh > /dev/null
 
@@ -65,6 +74,7 @@ sudo gpasswd -a $USER plugdev
 
 if command -v protonplus &> /dev/null || flatpak list --app | grep -iq "ProtonPlus"; then
   systemctl --user enable --now proton_plus_update.timer
+fi
 
 # add wifi stable ssid mac addr randomization and disable wifi powersave
 sudo cp $HOME/dotfiles/etc/NetworkManager/conf.d/* /etc/NetworkManager/conf.d/

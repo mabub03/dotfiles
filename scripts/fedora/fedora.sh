@@ -51,10 +51,14 @@ sudo dnf in -y openrazer-meta polychromatic
 #sudo systemctl enable --now ananicy-cpp
 sudo systemctl enable --now com.system76.Scheduler.service
 
+# firewalld settings
+sudo firewall-cmd --permanent --add-service=kdeconnect
+sudo firewall-cmd --reload
+
 #curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh && source .bashrc
 # setup rust and install eza since somehow that still isn't in fedora repos
 rustup-init && source $HOME/.bashrc
-cargo install eza
+# cargo install eza
 
 source $HOME/dotfiles/scripts/flatpaks.sh
 source $HOME/dotfiles/scripts/common.sh

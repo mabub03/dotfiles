@@ -1,0 +1,35 @@
+#!/bin/bash
+#exec >/tmp/gs.log 2>&1
+#set -x
+
+# ~/.local/bin/gs
+#
+# Steam launch option:
+#   gs %command%
+#   GS_ARGS="-f -r 144 --mangoapp" gs %command%
+#   PROTON_ENABLE_WAYLAND=1 GS_ARGS="--backend wayland" gs %command%
+
+# TODO: remove this when wayland backend works better
+export PROTON_ENABLE_WAYLAND="${PROTON_ENABLE_WAYLAND:-0}"
+#export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-x11}"
+
+DEFAULTS=(
+  --backend auto
+  -w 2560 -h 1440
+  -W 2560 -H 1440
+  -r 163
+  --force-grab-cursor
+  --adaptive-sync
+  -f
+)
+
+# GS_ARGS="..." = extra gamescope flags, split on spaces (so no spaces inside a single arg).
+# They come after DEFAULTS, so a repeated flag (-w, -h, --backend, ...) overrides the default.
+read -r -a EXTRA <<< "$GS_ARGS"
+
+exec env -u LD_PRELOAD gamescope \
+  "${DEFAULTS[@]}" \
+  "${EXTRA[@]}" \
+  -- \
+  env LD_PRELOAD="$LD_PRELOAD" \
+  "$@"
